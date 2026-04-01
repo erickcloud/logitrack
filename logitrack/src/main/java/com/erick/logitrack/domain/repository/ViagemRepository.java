@@ -10,11 +10,9 @@ import java.util.List;
 
 public interface ViagemRepository extends JpaRepository<Viagem, Integer> {
 
-    // Total de KM (Dashboard)
     @Query("SELECT SUM(v.kmPercorrida) FROM Viagem v")
     Double totalKm();
 
-    // Ranking de veículo mais utilizado
     @Query("""
         SELECT v.veiculo.id, SUM(v.kmPercorrida) as total
         FROM Viagem v
@@ -23,7 +21,6 @@ public interface ViagemRepository extends JpaRepository<Viagem, Integer> {
     """)
     List<Object[]> rankingVeiculos();
 
-    // Volume por tipo (LEVE vs PESADO)
     @Query("""
         SELECT v.veiculo.tipo, COUNT(v)
         FROM Viagem v
@@ -31,7 +28,6 @@ public interface ViagemRepository extends JpaRepository<Viagem, Integer> {
     """)
     List<Object[]> volumePorTipo();
 
-    // Total de KM por veículo ou frota
     @Query("SELECT SUM(v.kmPercorrida) FROM Viagem v WHERE (:veiculoId IS NULL OR v.veiculo.id = :veiculoId)")
     Double totalKmPorVeiculo(@Param("veiculoId") Integer veiculoId);
 }

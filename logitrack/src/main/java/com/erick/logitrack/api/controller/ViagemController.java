@@ -16,8 +16,6 @@ public class ViagemController {
 
     private final ViagemService service;
 
-
-
     @GetMapping
     public List<ViagemDTO> listar() {
         return service.listarTodas();

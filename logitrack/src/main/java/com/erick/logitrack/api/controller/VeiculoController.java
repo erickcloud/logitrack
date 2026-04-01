@@ -4,6 +4,7 @@ import com.erick.logitrack.domain.dto.veiculo.VeiculoDTO;
 import com.erick.logitrack.domain.dto.veiculo.VeiculoRequestDTO;
 import com.erick.logitrack.domain.service.VeiculoService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,13 +12,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/veiculos")
 @CrossOrigin
+@RequiredArgsConstructor
 public class VeiculoController {
 
     private final VeiculoService service;
-
-    public VeiculoController(VeiculoService service) {
-        this.service = service;
-    }
 
     @GetMapping
     public List<VeiculoDTO> listar() {
