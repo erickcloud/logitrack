@@ -5,9 +5,11 @@ import com.erick.logitrack.domain.model.Viagem;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public interface ViagemRepository extends JpaRepository<Viagem, Integer> {
 
     @Query("SELECT SUM(v.kmPercorrida) FROM Viagem v")

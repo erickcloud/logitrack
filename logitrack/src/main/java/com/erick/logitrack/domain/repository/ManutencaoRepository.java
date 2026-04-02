@@ -3,10 +3,12 @@ package com.erick.logitrack.domain.repository;
 import com.erick.logitrack.domain.model.Manutencao;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Repository
 public interface ManutencaoRepository extends JpaRepository<Manutencao, Integer> {
 
     @Query("""

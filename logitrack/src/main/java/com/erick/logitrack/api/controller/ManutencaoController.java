@@ -23,6 +23,7 @@ public class ManutencaoController {
     public ValorTotalManutencoesDTO valorTotalEstimadoManutencoesMesAtual() {
         return new ValorTotalManutencoesDTO(service.getValorTotalEstimadoManutencoesMesAtual());
     }
+
     @GetMapping("/proximas-manutencoes")
     public List<ManutencaoDTO> proximasManutencoes() {
         return service.getProximasManutencoes();
