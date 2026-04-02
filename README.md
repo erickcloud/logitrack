@@ -31,14 +31,15 @@ Além do Spring Boot, foram utilizadas algumas bibliotecas/frameworks para auxil
 - Lombok  
 - Spring Data JPA  
 - Flyway  
+- Docker
+- React
 
 ---
 
 ## 🏗️ Arquitetura
 
-O projeto segue uma arquitetura em camadas (controller, service e repository).
-
-As regras de negócio ficam na camada de serviço (service), o que ajuda a manter o código mais simples e organizado.
+O projeto foi desenvolvido seguindo o padrão de arquitetura em camadas, dividido 
+principalmente em Controller, Service e Repository.
 
 ---
 
