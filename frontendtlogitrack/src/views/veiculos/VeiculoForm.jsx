@@ -89,13 +89,13 @@ const VeiculoForm = () => {
   return (
     <CRow>
       <CCol>
-        <CCard>
+        <CCard className='mt-4' >
           <CCardHeader>
             <h4>{isEdit ? 'Editar Veículo' : 'Novo Veículo'}</h4>
           </CCardHeader>
           <CCardBody>
             <CForm onSubmit={handleSubmit}>
-              <CRow>
+              <CRow  className="mb-3">
                 <CCol md={6}>
                   <CFormInput
                     type="text"
@@ -117,7 +117,7 @@ const VeiculoForm = () => {
                   />
                 </CCol>
               </CRow>
-              <CRow>
+              <CRow  className="mb-3">
                 <CCol md={6}>
                   <CFormInput
                     type="number"
@@ -142,7 +142,7 @@ const VeiculoForm = () => {
                   </CFormSelect>
                 </CCol>
               </CRow>
-              <CRow>
+              <CRow className="mt-3">
                 <CCol>
                   <CButton type="submit" color="primary" className="me-2">
                     {isEdit ? 'Atualizar' : 'Criar'}

@@ -42,12 +42,24 @@ const ViagemForm = () => {
     }
   }, [dispatch, id, isEdit])
 
+  const formatDateLocal = (date) => {
+    const d = new Date(date);
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+
   useEffect(() => {
     if (isEdit && currentViagem) {
       setFormData({
         idVeiculo: currentViagem.veiculo ? currentViagem.veiculo.id : '',
-        dataSaida: currentViagem.dataSaida ? new Date(currentViagem.dataSaida).toISOString().slice(0, 16) : '',
-        dataChegada: currentViagem.dataChegada ? new Date(currentViagem.dataChegada).toISOString().slice(0, 16) : '',
+        dataSaida: currentViagem.dataSaida
+  ? formatDateLocal(currentViagem.dataSaida)
+  : '',
+        dataChegada: currentViagem.dataChegada
+  ? formatDateLocal(currentViagem.dataChegada)
+  : '',
         origem: currentViagem.origem || '',
         destino: currentViagem.destino || '',
         kmPercorrida: currentViagem.kmPercorrida || '',
@@ -103,13 +115,13 @@ const ViagemForm = () => {
   return (
     <CRow>
       <CCol>
-        <CCard>
+        <CCard className='mt-4'>
           <CCardHeader>
             <h4>{isEdit ? 'Editar Viagem' : 'Nova Viagem'}</h4>
           </CCardHeader>
           <CCardBody>
             <CForm onSubmit={handleSubmit}>
-              <CRow>
+              <CRow className="mb-3">
                 <CCol md={6}>
                   <CFormSelect
                     label="Veículo"
@@ -137,7 +149,7 @@ const ViagemForm = () => {
                   />
                 </CCol>
               </CRow>
-              <CRow>
+              <CRow  className="mb-3">
                 <CCol md={6}>
                   <CFormInput
                     type="datetime-local"
@@ -182,7 +194,7 @@ const ViagemForm = () => {
                   />
                 </CCol>
               </CRow>
-              <CRow>
+              <CRow className='mt-3'>
                 <CCol>
                   <CButton type="submit" color="primary" className="me-2">
                     {isEdit ? 'Atualizar' : 'Criar'}

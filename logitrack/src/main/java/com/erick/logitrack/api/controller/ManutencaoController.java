@@ -19,11 +19,6 @@ public class ManutencaoController {
 
     private final ManutencaoService service;
 
-    @GetMapping
-    public List<ManutencaoDTO> listar() {
-        return service.getManutencoes();
-    }
-
     @GetMapping("/valor-total-estimado")
     public ValorTotalManutencoesDTO valorTotalEstimadoManutencoesMesAtual() {
         return new ValorTotalManutencoesDTO(service.getValorTotalEstimadoManutencoesMesAtual());

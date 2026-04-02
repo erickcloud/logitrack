@@ -61,7 +61,6 @@ public class ViagemService {
         return viagemMapper.toDTO(repository.save(viagem));
     }
 
-    // Dashboard
     public Double totalKm() {
         return repository.totalKm();
     }

@@ -62,7 +62,7 @@ const Viagens = () => {
   return (
     <CRow>
       <CCol>
-        <CCard>
+        <CCard className='mt-4' >
           <CCardHeader>
             <h4>Viagens</h4>
             <CButton color="primary" as={Link} to="/viagens/nova">

@@ -10,19 +10,19 @@ import java.util.List;
 public interface ManutencaoRepository extends JpaRepository<Manutencao, Integer> {
 
     @Query("""
-    SELECT SUM(m.custoEstimado)
-    FROM Manutencao m
-    WHERE EXTRACT(MONTH FROM m.dataInicio) = EXTRACT(MONTH FROM CURRENT_DATE)
-      AND EXTRACT(YEAR FROM m.dataInicio) = EXTRACT(YEAR FROM CURRENT_DATE)
-        """)
+            SELECT SUM(m.custoEstimado)
+            FROM Manutencao m
+            WHERE EXTRACT(MONTH FROM m.dataInicio) = EXTRACT(MONTH FROM CURRENT_DATE)
+              AND EXTRACT(YEAR FROM m.dataInicio) = EXTRACT(YEAR FROM CURRENT_DATE)
+            """)
     BigDecimal getValorTotalEstimadoManutencoesMesAtual();
 
     @Query("""
-    SELECT m
-    FROM Manutencao m
-    WHERE m.dataInicio >= CURRENT_DATE
-      AND m.status <> 'CONCLUIDA'
-    ORDER BY m.dataInicio ASC
-""")
+                SELECT m
+                FROM Manutencao m
+                WHERE m.dataInicio >= CURRENT_DATE
+                  AND m.status <> 'CONCLUIDA'
+                ORDER BY m.dataInicio ASC
+            """)
     List<Manutencao> proximasManutencoes();
 }

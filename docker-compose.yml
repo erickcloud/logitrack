@@ -1,5 +1,5 @@
 services:
-  postgres: #Config para DB Postgres
+  postgres:
     image: postgres:17.5
     environment:
       POSTGRES_USER: postgres
@@ -10,15 +10,15 @@ services:
     ports:
       - 5432:5432
     networks:
-      - local-network #Define rede local
+      - local-network
 
-  pgadmin: #Config para o PGAdmin (Interface administrativa do Postgres)
+  pgadmin:
     image: dpage/pgadmin4:9.11
     depends_on:
       - postgres
     environment:
-      PGADMIN_DEFAULT_EMAIL: dba@demodelivery.com
-      PGADMIN_DEFAULT_PASSWORD: demodelivery
+      PGADMIN_DEFAULT_EMAIL: dba@logitrack.com
+      PGADMIN_DEFAULT_PASSWORD: logitrackapi
     ports:
       - 8083:80
     volumes:

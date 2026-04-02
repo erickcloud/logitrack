@@ -41,8 +41,6 @@ public class ViagemController {
         service.deletar(id);
     }
 
-    // ===== DASHBOARD =====
-
     @GetMapping("/dashboard/total-km")
     public Double totalKm(@RequestParam(required = false) Integer veiculoId) {
         return service.totalKm(veiculoId);

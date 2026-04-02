@@ -14,18 +14,18 @@ public interface ViagemRepository extends JpaRepository<Viagem, Integer> {
     Double totalKm();
 
     @Query("""
-        SELECT v.veiculo.id, SUM(v.kmPercorrida) as total
-        FROM Viagem v
-        GROUP BY v.veiculo.id
-        ORDER BY total DESC
-    """)
+                SELECT v.veiculo.id, SUM(v.kmPercorrida) as total
+                FROM Viagem v
+                GROUP BY v.veiculo.id
+                ORDER BY total DESC
+            """)
     List<Object[]> rankingVeiculos();
 
     @Query("""
-        SELECT v.veiculo.tipo, COUNT(v)
-        FROM Viagem v
-        GROUP BY v.veiculo.tipo
-    """)
+                SELECT v.veiculo.tipo, COUNT(v)
+                FROM Viagem v
+                GROUP BY v.veiculo.tipo
+            """)
     List<Object[]> volumePorTipo();
 
     @Query("SELECT SUM(v.kmPercorrida) FROM Viagem v WHERE (:veiculoId IS NULL OR v.veiculo.id = :veiculoId)")
